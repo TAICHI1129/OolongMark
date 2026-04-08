@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>OolongMark Test</title>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script type="module">
+import { parse } from "./oolong.js";
+
+const input = `
+@OolongMark
+
+<-variable
+title = "フルーツ"
+items = ["りんご", "みかん"]
+variable->
+
+! "$title"
+
+ul {
+    li "$items[0]"
+    li "$items[1]"
+}
+
+-html>
+<hr>
+>html-
+
+: end
+`;
+
+const html = parse(input);
+
+document.getElementById("app").innerHTML = html;
+</script>
+
+</body>
+</html>
